@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="一个可添加到 iPhone 主屏幕、支持独立全屏运行的轻量 PWA。"
+    />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="全屏空间" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
+
+    <title>全屏空间</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="全屏空间首页">
+          <img src="/assets/icon-192.png" alt="" width="38" height="38" />
+          <span>全屏空间</span>
+        </a>
+        <div class="mode-pill">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span id="mode-label">浏览器模式</span>
+        </div>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">IPHONE READY <span aria-hidden="true">·</span> PWA</p>
+          <h1 id="hero-title">把网页，变成<br /><span>主屏幕上的 App</span></h1>
+          <p class="lede">
+            添加一次，即可从 iPhone 主屏幕启动。页面会自动适配刘海与灵动岛区域，并以沉浸式独立窗口运行。
+          </p>
+
+          <div class="actions">
+            <button class="button button-primary" id="install-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <span>添加到主屏幕</span>
+            </button>
+            <button class="button button-secondary" id="fullscreen-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5" />
+              </svg>
+              <span>进入全屏</span>
+            </button>
+          </div>
+
+          <div class="runtime-status" aria-live="polite">
+            <span id="connection-status">
+              <i aria-hidden="true"></i>
+              在线
+            </span>
+            <span class="status-divider" aria-hidden="true"></span>
+            <span id="clock">--:--</span>
+          </div>
+        </div>
+
+        <div class="phone-stage" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="dynamic-island"></div>
+              <div class="screen-glow"></div>
+              <div class="mini-header">
+                <span>9:41</span>
+                <div class="signal-bars">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="mini-content">
+                <div class="mini-icon">
+                  <span></span>
+                </div>
+                <p>全屏空间</p>
+                <strong>随手即达</strong>
+              </div>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" id="guide" aria-label="添加到主屏幕步骤">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+            </svg>
+          </div>
+          <h2>轻点分享</h2>
+          <p>在 iPhone Safari 底部工具栏轻点“分享”图标。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </div>
+          <h2>添加到主屏幕</h2>
+          <p>向下滑动菜单，选择“添加到主屏幕”并确认。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </div>
+          <h2>全屏启动</h2>
+          <p>从主屏幕打开图标，即可进入独立的沉浸式窗口。</p>
+        </article>
+      </section>
+
+      <footer>
+        <span>为 iPhone 主屏幕体验而设计</span>
+        <span class="footer-mark" aria-hidden="true"></span>
+        <span>支持离线启动</span>
+      </footer>
+    </main>
+
+    <nav class="bottom-tabs" aria-label="底部菜单">
+      <button class="tab-item is-active" type="button" data-tab="home" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" />
+        </svg>
+        <span>首页</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 5h8M8 13h8M8 17h5" />
+        </svg>
+        <span>指南</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="install">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span>安装</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5" />
+        </svg>
+        <span>全屏</span>
+      </button>
+    </nav>
+
+    <div class="install-sheet" id="install-sheet" hidden>
+      <button class="sheet-backdrop" data-close-sheet aria-label="关闭安装说明"></button>
+      <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button class="sheet-close" type="button" data-close-sheet aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <div class="sheet-app-icon">
+          <img src="/assets/icon-192.png" alt="" width="72" height="72" />
+        </div>
+        <p class="sheet-kicker">在 iPhone 上安装</p>
+        <h2 id="sheet-title">添加“全屏空间”到主屏幕</h2>
+        <ol>
+          <li>
+            <span>1</span>
+            <p>请使用 <strong>Safari</strong> 打开这个网页。</p>
+          </li>
+          <li>
+            <span>2</span>
+            <p>
+              轻点工具栏中的分享按钮
+              <svg class="inline-share" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+              </svg>
+            </p>
+          </li>
+          <li>
+            <span>3</span>
+            <p>选择“添加到主屏幕”，再轻点“添加”。</p>
+          </li>
+        </ol>
+        <button class="button button-primary sheet-done" type="button" data-close-sheet>
+          我知道了
+        </button>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js?v=6" defer></script>
+  </body>
+</html>
